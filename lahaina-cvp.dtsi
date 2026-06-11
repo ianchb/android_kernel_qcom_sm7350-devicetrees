@@ -7,7 +7,7 @@
  	msm_cvp: qcom,cvp@ab00000 {
  		compatible = "qcom,msm-cvp", "qcom,lahaina-cvp";
  		status = "okay";
- 		reg = <0xab00000  0x100000>;
+ 		reg = <0xab00000 0x100000>;
  		interrupts = <GIC_SPI 234 IRQ_TYPE_LEVEL_HIGH>;
  		/* LLCC Cache */
  		cache-slice-names = "cvp";
@@ -26,11 +26,13 @@
 
  		qcom,clock-configs = <0x0 0x1 0x1>;
  		qcom,allowed-clock-rates = <280000000 366000000 444000000>;
+ 
+ 		resets = <&gcc GCC_VIDEO_AXI1_CLK_ARES>, 
+			 <&videocc VIDEO_CC_MVS1C_CLK_ARES>;
 
- 		resets = <&gcc GCC_VIDEO_AXI1_CLK_ARES>;
- 		reset-names = "cvp_axi_reset";
- 		reset-power-status = <0x2>;
-
+ 		reset-names = "cvp_axi_reset", "cvp_core_reset";
+ 		reset-power-status = <0x2 0x1>;
+ 
  		qcom,reg-presets = <0xB0088 0x0>;
  		qcom,ipcc-reg = <0x400000 0x100000>;
 
@@ -78,7 +80,9 @@
         		label = "cvp_hlos";
         		iommus = <&apps_smmu 0x2120 0x400>;
         		buffer-types = <0xfff>;
-        		dma-coherent-hint-cached;
+        
+			dma-coherent;
+
         		qcom,iommu-group = <&non_secure_cb_group>;
 			memory-region = <&cvp_iommu_region_partition>;
 		};

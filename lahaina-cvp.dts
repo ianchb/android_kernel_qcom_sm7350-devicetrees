@@ -6,6 +6,7 @@
 #include <dt-bindings/interconnect/qcom,lahaina.h>
 #include <dt-bindings/clock/qcom,gcc-sm8350.h>
 #include <dt-bindings/clock/qcom,sm8350-videocc.h>
+#include <dt-bindings/reset/qcom,sm8350-videocc.h>
 #include "lahaina-cvp.dtsi"
 
 
