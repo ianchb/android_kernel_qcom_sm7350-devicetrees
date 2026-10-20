@@ -80,7 +80,6 @@
         		label = "cvp_hlos";
         		iommus = <&apps_smmu 0x2120 0x400>;
         		buffer-types = <0xfff>;
-        
 			dma-coherent;
 
         		qcom,iommu-group = <&non_secure_cb_group>;
